@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes apprenants vont-ils au bout ? | Léa Giuliano</title>
+<meta name="description" content="25 questions. 4 minutes. Identifie le levier n°1 pour améliorer le taux de complétion de ta formation en ligne.">
+<meta property="og:title" content="Tes apprenants vont-ils au bout ?">
+<meta property="og:description" content="Diagnostic gratuit en 4 minutes. Découvre pourquoi tes apprenants décrochent et quel levier activer en premier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bleu: #2D5F6B;
+  --bleu-light: #3A7A89;
+  --bleu-soft: #E0EEF1;
+  --bleu-bg: #EAF2F4;
+  --terra: #E07A5F;
+  --terra-hover: #CC6B52;
+  --terra-soft: #F8E4E0;
+  --ambre: #C9944A;
+  --ambre-soft: #FBF0DA;
+  --creme: #F7F3EF;
+  --blanc: #FFFFFF;
+  --gris-vert: #6B7A7B;
+  --noir: #1C1C1C;
+  --border: #E0D8CE;
+  --border-light: #EDE7DF;
+  --vert: #5C8A4D;
+  --vert-soft: #E8F0E4;
+  --rouge: #B94D3A;
+  --rouge-soft: #F8E4E0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--creme);
+  color:var(--noir);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  font-size:15px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+.wrap{max-width:640px;margin:0 auto;padding:0 24px;}
+
+.section{display:none;}
+.section.active{display:block;}
+
+/* ═══════ ANIMATIONS ═══════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-5px);}40%,80%{transform:translateX(5px);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+@keyframes sparkle{0%{opacity:0;transform:scale(0) rotate(0);}50%{opacity:1;transform:scale(1) rotate(90deg);}100%{opacity:0;transform:scale(0) rotate(180deg);}}
+
+.af{animation:fadeUp 0.5s ease both;}
+.af1{animation:fadeUp 0.5s ease 0.1s both;}
+.af2{animation:fadeUp 0.5s ease 0.2s both;}
+.af3{animation:fadeUp 0.5s ease 0.3s both;}
+.af4{animation:fadeUp 0.5s ease 0.4s both;}
+.af5{animation:fadeUp 0.5s ease 0.5s both;}
+
+/* ═══════ HEADER ═══════ */
+.hdr{padding:20px 0;display:flex;align-items:center;justify-content:center;}
+.logo{font-family:'Lora',serif;font-size:18px;color:var(--bleu);}
+.logo span{font-weight:400;}
+.logo strong{font-weight:700;}
+.logo .st{color:var(--terra);font-size:14px;vertical-align:super;margin:0 1px;}
+
+/* ═══════ SEPARATOR ═══════ */
+.sep{width:48px;height:2px;background:var(--terra);border-radius:1px;margin:0 auto;}
+
+/* ═══════ CARDS ═══════ */
+.card{background:var(--blanc);border-radius:16px;border:1px solid var(--border-light);box-shadow:0 2px 8px rgba(45,95,107,0.04);}
+.card-dk{background:var(--bleu);border:none;color:var(--blanc);border-radius:16px;}
+
+/* ═══════ BUTTONS ═══════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 32px;border-radius:12px;
+  font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;
+  cursor:pointer;transition:all 0.25s;text-decoration:none;border:none;line-height:1.3;
+}
+.btn-t{background:var(--terra);color:var(--blanc);}
+.btn-t:hover{background:var(--terra-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(224,122,95,0.22);}
+.btn-b{background:var(--bleu);color:var(--blanc);}
+.btn-b:hover{background:var(--bleu-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,95,107,0.2);}
+.btn-s{padding:13px 24px;font-size:14px;border-radius:10px;}
+.btn-g{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:11px 20px;border-radius:10px;background:transparent;
+  color:var(--gris-vert);border:1.5px solid var(--border);
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-g:hover{background:var(--blanc);border-color:#C4BBB0;}
+
+/* ═══════════════════════════════════════
+   LANDING
+   ═══════════════════════════════════════ */
+.land{padding:12px 0 56px;}
+
+.l-eye{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;border-radius:24px;
+  background:var(--blanc);border:1px solid var(--border);
+  font-size:12px;font-weight:500;color:var(--bleu);
+  margin-bottom:32px;
+}
+.l-eye .dot{width:7px;height:7px;border-radius:50%;background:var(--terra);animation:pulse 2s ease infinite;}
+
+.l-h1{
+  font-family:'Lora',serif;
+  font-size:clamp(28px,6.5vw,42px);
+  font-weight:700;line-height:1.15;
+  color:var(--bleu);margin-bottom:24px;
+}
+.l-h1 em{font-style:italic;color:var(--terra);}
+
+.l-intro{
+  font-size:16px;font-weight:300;color:var(--noir);
+  line-height:1.75;margin-bottom:40px;max-width:540px;
+}
+.l-intro strong{font-weight:600;color:var(--bleu);}
+
+/* PROMISE */
+.l-prom{margin-top:56px;padding:32px 28px;}
+.l-prom h2{font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:28px;}
+
+.pm-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px;}
+.pm-item:last-child{margin-bottom:0;}
+
+.pm-ico{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--bleu-bg);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.pm-ico svg{stroke:var(--bleu);}
+
+.pm-txt h3{font-size:14px;font-weight:600;color:var(--bleu);margin-bottom:3px;}
+.pm-txt p{font-size:13px;font-weight:300;color:var(--gris-vert);line-height:1.55;}
+
+/* PREVIEW — mockup du vrai résultat */
+.l-prev{margin-top:32px;border-radius:20px;overflow:hidden;}
+
+.l-prev-head{
+  padding:16px 24px;
+  background:var(--bleu);
+  display:flex;align-items:center;gap:10px;
+}
+.l-prev-head svg{stroke:var(--blanc);flex-shrink:0;}
+.l-prev-head span{
+  font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;
+  color:rgba(255,255,255,0.7);letter-spacing:0.06em;text-transform:uppercase;
+}
+
+.l-prev-body{
+  padding:28px 24px;
+  background:var(--blanc);
+  border:1px solid var(--border-light);
+  border-top:none;
+  border-radius:0 0 20px 20px;
+}
+
+.l-prev-score{
+  display:flex;align-items:center;gap:20px;
+  margin-bottom:20px;padding-bottom:20px;
+  border-bottom:1px solid var(--border-light);
+}
+
+.l-prev-gauge{
+  width:72px;height:72px;border-radius:50%;
+  border:4px solid var(--ambre);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  animation:float 3s ease infinite;
+}
+.l-prev-gauge span{font-family:'Lora',serif;font-size:26px;font-weight:700;color:var(--ambre);}
+
+.l-prev-score-txt h4{
+  font-family:'Lora',serif;font-size:17px;font-weight:700;color:var(--bleu);margin-bottom:4px;
+}
+.l-prev-score-txt p{font-size:13px;color:var(--gris-vert);line-height:1.5;font-weight:300;}
+
+.l-prev-pillar{
+  padding:16px 18px;border-radius:12px;
+  background:var(--bleu-bg);border:1px solid var(--bleu-soft);
+  margin-bottom:16px;
+}
+.l-prev-pillar-label{
+  font-size:10px;font-weight:700;color:var(--bleu);
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.l-prev-pillar-label svg{stroke:var(--bleu);}
+.l-prev-pillar h5{font-family:'Lora',serif;font-size:15px;font-weight:700;color:var(--bleu);margin-bottom:4px;}
+.l-prev-pillar p{font-size:12px;color:var(--gris-vert);line-height:1.5;font-weight:300;}
+
+.l-prev-actions{display:flex;flex-direction:column;gap:8px;}
+.l-prev-act{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:var(--noir);font-weight:400;
+}
+.l-prev-act .num{
+  width:22px;height:22px;border-radius:50%;background:var(--bleu);
+  color:var(--blanc);display:flex;align-items:center;justify-content:center;
+  font-family:'Lora',serif;font-size:11px;font-weight:700;flex-shrink:0;
+}
+
+.l-prev-tag{
+  margin-top:16px;text-align:center;
+  font-size:11px;color:var(--gris-vert);font-weight:500;font-style:italic;
+}
+
+/* STATS */
+.l-stats{display:flex;justify-content:center;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border);}
+.l-st{text-align:center;}
+.l-st-n{font-family:'Lora',serif;font-size:32px;font-weight:700;color:var(--terra);display:block;}
+.l-st-l{font-size:12px;font-weight:500;color:var(--gris-vert);}
+
+.l-cta2{margin-top:40px;text-align:center;}
+.l-trust{
+  margin-top:14px;font-size:12px;font-weight:300;color:var(--gris-vert);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.l-trust svg{stroke:var(--gris-vert);}
+
+/* ═══════════════════════════════════════
+   QUIZ
+   ═══════════════════════════════════════ */
+.qw{padding:0 0 60px;}
+
+.qp{position:sticky;top:0;background:var(--creme);padding:14px 0 10px;z-index:50;border-bottom:1px solid var(--border-light);margin-bottom:20px;}
+.qp-track{width:100%;height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:8px;}
+.qp-fill{height:100%;background:var(--bleu);border-radius:3px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);}
+.qp-info{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:var(--gris-vert);}
+.qp-info strong{color:var(--bleu);}
+
+.q-enc{text-align:center;font-size:12px;font-weight:500;color:var(--bleu);margin-bottom:6px;min-height:18px;}
+
+/* Milestone */
+.ms{
+  padding:24px;border-radius:16px;background:var(--bleu-bg);border:1.5px solid var(--bleu-soft);
+  text-align:center;margin-bottom:20px;animation:scaleIn 0.35s ease;position:relative;overflow:hidden;
+}
+.ms-ico{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--bleu);margin:0 auto 10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.ms-ico svg{stroke:var(--blanc);}
+.ms-sparkle{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+}
+.sp1{background:var(--terra);top:20%;left:15%;animation:sparkle 0.7s ease 0.1s both;}
+.sp2{background:var(--ambre);top:15%;right:20%;animation:sparkle 0.7s ease 0.2s both;}
+.sp3{background:var(--bleu);bottom:25%;left:25%;animation:sparkle 0.7s ease 0.15s both;}
+.sp4{background:var(--terra);bottom:20%;right:15%;animation:sparkle 0.7s ease 0.25s both;}
+
+.ms-t{font-family:'Lora',serif;font-size:17px;font-weight:700;color:var(--bleu);margin-bottom:4px;}
+.ms-s{font-size:13px;font-weight:400;color:var(--gris-vert);}
+
+/* Question */
+.qc{border-radius:16px;overflow:hidden;margin-bottom:20px;animation:fadeUp 0.3s ease both;}
+.qc-h{padding:12px 24px;background:var(--bleu);font-size:12px;font-weight:600;color:var(--blanc);letter-spacing:0.03em;}
+.qc-b{padding:28px 24px 24px;}
+.qc-t{font-size:16px;font-weight:500;line-height:1.55;color:var(--noir);margin-bottom:22px;}
+
+.qo{display:flex;flex-direction:column;gap:8px;}
+.qo-i{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:12px;
+  border:1.5px solid var(--border);background:var(--creme);
+  cursor:pointer;transition:all 0.2s;
+  font-size:14px;font-weight:400;color:var(--noir);line-height:1.45;
+}
+.qo-i:hover{border-color:var(--bleu);background:var(--bleu-bg);}
+.qo-i.sel{border-color:var(--bleu);background:var(--bleu);color:var(--blanc);font-weight:500;}
+
+.qo-d{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--border);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.qo-i.sel .qo-d{border-color:var(--blanc);background:var(--terra);}
+.qo-i.sel .qo-d::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--blanc);}
+
+.qn{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+
+/* ═══════════════════════════════════════
+   GATE
+   ═══════════════════════════════════════ */
+.gw{padding:32px 0 60px;}
+.gc{padding:40px 32px;border-radius:20px;box-shadow:0 8px 32px rgba(45,95,107,0.06);}
+
+.gt{text-align:center;margin-bottom:28px;}
+.gt-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:8px;
+  font-size:12px;font-weight:700;letter-spacing:0.04em;margin-bottom:16px;
+}
+.gt-badge svg{flex-shrink:0;}
+.gt h2{font-family:'Lora',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:8px;}
+.gt p{font-size:14px;font-weight:300;color:var(--gris-vert);line-height:1.6;}
+
+.gt-tease{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 20px;border-radius:12px;background:var(--creme);
+  margin-bottom:28px;border:1px solid var(--border-light);
+}
+.gt-tg{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.gt-tg span{font-family:'Lora',serif;font-size:20px;font-weight:700;}
+.gt-tt{font-size:14px;color:var(--noir);line-height:1.5;}
+.gt-tt strong{font-weight:600;color:var(--bleu);}
+.gt-blur{filter:blur(5px);user-select:none;color:var(--gris-vert);display:inline;}
+
+.fi{margin-bottom:14px;}
+.fi label{display:block;font-size:13px;font-weight:600;color:var(--noir);margin-bottom:5px;}
+.fi label span{font-weight:400;color:var(--gris-vert);}
+.fi-in{
+  width:100%;padding:13px 16px;border-radius:10px;
+  border:1.5px solid var(--border);font-size:15px;
+  font-family:'Poppins',sans-serif;font-weight:400;
+  background:var(--creme);color:var(--noir);outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.fi-in:focus{border-color:var(--bleu);box-shadow:0 0 0 3px rgba(45,95,107,0.1);}
+.fi-in::placeholder{color:#B5ADA3;}
+.fi-in.err{border-color:var(--terra);}
+
+.g-btn{
+  width:100%;padding:15px;border-radius:12px;
+  background:var(--terra);color:var(--blanc);border:none;
+  font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;
+  cursor:pointer;margin-top:6px;transition:all 0.25s;
+}
+.g-btn:hover{background:var(--terra-hover);transform:translateY(-1px);box-shadow:0 6px 20px rgba(224,122,95,0.2);}
+
+.g-trust{
+  text-align:center;margin-top:14px;font-size:12px;font-weight:300;color:var(--gris-vert);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.g-trust svg{stroke:var(--gris-vert);}
+
+/* ═══════════════════════════════════════
+   RESULTS
+   ═══════════════════════════════════════ */
+.rw{padding:16px 0 40px;}
+
+.rh{text-align:center;padding:44px 28px 40px;border-radius:20px;margin-bottom:28px;}
+.rh-sub{font-size:14px;font-weight:400;color:var(--gris-vert);margin-bottom:4px;}
+.rh h2{font-family:'Lora',serif;font-size:24px;font-weight:700;color:var(--bleu);margin-bottom:28px;}
+.rh-gw{font-size:14px;font-weight:700;letter-spacing:0.02em;margin-top:6px;}
+.rh-ctx{margin-top:24px;padding:18px 20px;border-radius:12px;background:var(--creme);font-size:14px;font-weight:400;line-height:1.65;text-align:left;}
+
+/* Pillar */
+.rp{border-radius:20px;padding:36px 28px;margin-bottom:28px;}
+.rp-eye{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;}
+.rp-eye svg{stroke:currentColor;}
+.rp h3{font-family:'Lora',serif;font-size:24px;font-weight:700;color:var(--bleu);margin-bottom:8px;}
+
+.rp-bar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:10px;background:rgba(255,255,255,0.65);margin-bottom:20px;}
+.rp-bar-l{font-size:13px;font-weight:600;flex-shrink:0;}
+.rp-bar-t{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.rp-bar-f{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(0.4,0,0.2,1);}
+.rp-bar-n{font-family:'Lora',serif;font-size:22px;font-weight:700;flex-shrink:0;width:50px;text-align:right;}
+
+.rp-desc{font-size:15px;font-weight:400;line-height:1.7;margin-bottom:24px;}
+
+/* Quick win */
+.rp-qw{padding:18px 20px;border-radius:12px;margin-bottom:24px;display:flex;align-items:flex-start;gap:12px;}
+.rp-qw-ico{
+  width:36px;height:36px;border-radius:50%;background:var(--terra);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.rp-qw-ico svg{stroke:var(--blanc);}
+.rp-qw h4{font-size:13px;font-weight:700;color:var(--terra);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;}
+.rp-qw p{font-size:14px;font-weight:500;color:var(--noir);line-height:1.5;}
+.rp-qw .impact{
+  display:inline-block;margin-top:8px;padding:4px 10px;border-radius:6px;
+  background:var(--terra-soft);font-size:11px;font-weight:700;color:var(--terra);
+  letter-spacing:0.03em;
+}
+
+/* Actions */
+.rp-acts{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;}
+.rp-act{display:flex;align-items:flex-start;gap:12px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.8);}
+.rp-act-n{
+  width:28px;height:28px;border-radius:50%;background:var(--bleu);color:var(--blanc);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Lora',serif;font-size:14px;font-weight:700;flex-shrink:0;
+}
+.rp-act h4{font-size:14px;font-weight:600;color:var(--bleu);margin-bottom:4px;}
+.rp-act p{font-size:13px;font-weight:400;color:var(--noir);line-height:1.6;}
+
+.rp-hook{
+  font-family:'Lora',serif;font-style:italic;font-size:15px;
+  color:var(--bleu);line-height:1.55;padding-top:18px;
+  border-top:1px solid rgba(45,95,107,0.12);
+}
+
+/* Audit contrast */
+.r-ac{
+  padding:24px;border-radius:14px;background:var(--blanc);
+  border:1.5px dashed var(--bleu);margin-bottom:28px;
+}
+.r-ac-t{
+  font-family:'Lora',serif;font-size:17px;font-weight:700;color:var(--bleu);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.r-ac-t svg{stroke:var(--bleu);}
+.r-ac-list{display:flex;flex-direction:column;gap:10px;}
+.r-ac-i{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--noir);line-height:1.5;}
+.r-ac-i svg{flex-shrink:0;margin-top:2px;stroke:var(--terra);}
+
+/* CTA */
+.r-cta{border-radius:20px;padding:44px 32px;text-align:center;position:relative;overflow:hidden;}
+.r-cta::before{content:'';position:absolute;bottom:-50px;left:-50px;width:180px;height:180px;border-radius:50%;background:rgba(224,122,95,0.07);}
+.r-cta h3{font-family:'Lora',serif;font-size:24px;font-weight:700;color:var(--blanc);margin-bottom:10px;position:relative;}
+.r-cta-story{font-family:'Lora',serif;font-style:italic;font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:16px;position:relative;line-height:1.6;}
+.r-cta p{font-size:15px;font-weight:300;color:rgba(255,255,255,0.8);line-height:1.65;max-width:460px;margin:0 auto 28px;position:relative;}
+.r-cta .btn{position:relative;}
+
+.r-cta-fs{display:flex;justify-content:center;gap:20px;margin-top:24px;flex-wrap:wrap;position:relative;}
+.r-cta-f{font-size:12px;font-weight:400;color:rgba(255,255,255,0.55);display:flex;align-items:center;gap:5px;}
+.r-cta-f svg{stroke:rgba(255,255,255,0.4);}
+
+/* ═══════ FOOTER ═══════ */
+.ftr{text-align:center;padding:28px 0 36px;border-top:1px solid var(--border);margin-top:20px;}
+.ftr-n{font-family:'Lora',serif;font-weight:700;color:var(--bleu);font-size:15px;}
+.ftr-n .st{color:var(--terra);}
+.ftr-ti{font-size:12px;font-weight:400;color:var(--gris-vert);margin-top:2px;}
+.ftr-sep{width:32px;height:1px;background:var(--terra);margin:10px auto;}
+.ftr-tg{font-family:'Lora',serif;font-style:italic;color:var(--bleu);font-size:14px;}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:500px){
+  .gc{padding:28px 20px;}
+  .rp{padding:28px 20px;}
+  .r-cta{padding:36px 20px;}
+  .r-cta-fs{flex-direction:column;align-items:center;gap:8px;}
+  .l-stats{gap:16px;}
+  .l-prev-body{padding:22px 18px;}
+  .qc-b{padding:24px 20px 20px;}
+  .rh{padding:36px 20px 32px;}
+  .r-ac{padding:20px 18px;}
+  .l-prev-score{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hdr">
+  <div class="logo"><span>Léa</span> <span class="st">✦</span> <strong>Giuliano</strong><span class="st">.</span></div>
+</header>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 1. LANDING                              -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section active" id="s-land">
+<div class="land">
+  <div class="l-eye af"><span class="dot"></span>Diagnostic gratuit · 4 minutes</div>
+
+  <h1 class="l-h1 af1">Tes apprenants décrochent.<br>Tu penses que c'est <em>normal</em>.</h1>
+
+  <p class="l-intro af2">
+    Tu as passé des semaines à créer ta formation. Le contenu est solide, tu le sais.<br><br>
+    Mais les chiffres ne mentent pas : <strong>une partie de tes apprenants ne va pas au bout</strong>. Et le pire ? Le problème vient rarement du contenu lui-même.<br><br>
+    Ce diagnostic identifie en 25 questions <strong>le levier n°1 que tu négliges</strong>, celui qui, une fois activé, change la donne sur ton taux de complétion.
+  </p>
+
+  <div class="af3">
+    <button class="btn btn-t" onclick="go('quiz')">
+      Faire mon diagnostic
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 10h10m-4-4l4 4-4 4"/></svg>
+    </button>
+  </div>
+
+  <!-- PROMESSE -->
+  <div class="card l-prom af4">
+    <h2>Ce que tu vas obtenir</h2>
+    <div class="pm-item">
+      <div class="pm-ico"><svg width="22" height="22" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M11 7v4l2.5 1.5"/></svg></div>
+      <div class="pm-txt">
+        <h3>Ton score d'expérience apprenant sur 100</h3>
+        <p>Un chiffre clair qui te dit où tu en es. Pas un avis subjectif, une mesure concrète.</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-ico"><svg width="22" height="22" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M11 7v8m-4-4h8"/></svg></div>
+      <div class="pm-txt">
+        <h3>Ton levier prioritaire identifié</h3>
+        <p>Parmi les 4 piliers qui impactent la complétion, celui sur lequel tu dois agir en premier.</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-ico"><svg width="22" height="22" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h14M4 11h14M4 16h8"/></svg></div>
+      <div class="pm-txt">
+        <h3>Un plan d'action concret à appliquer dès demain</h3>
+        <p>Un quick win immédiat + 3 actions planifiables cette semaine, avec l'impact estimé.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW DU RÉSULTAT -->
+  <div class="l-prev af5">
+    <div class="l-prev-head">
+      <svg width="18" height="18" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M3 8h12"/></svg>
+      <span>Aperçu de ton futur résultat</span>
+    </div>
+    <div class="l-prev-body">
+      <div class="l-prev-score">
+        <div class="l-prev-gauge"><span>58</span></div>
+        <div class="l-prev-score-txt">
+          <h4>Score global : 58 sur 100</h4>
+          <p>Ta formation a du potentiel. Un axe freine tes apprenants et tu ne le vois probablement pas encore.</p>
+        </div>
+      </div>
+      <div class="l-prev-pillar">
+        <div class="l-prev-pillar-label">
+          <svg width="14" height="14" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M7 5v4m-2-2h4"/></svg>
+          Ton levier prioritaire
+        </div>
+        <h5>L'accompagnement humain dans ton parcours</h5>
+        <p>Les relances, le feedback et la communauté transforment un contenu en expérience de transformation.</p>
+      </div>
+      <div class="l-prev-actions">
+        <div class="l-prev-act"><div class="num">1</div><span>Quick win à appliquer aujourd'hui</span></div>
+        <div class="l-prev-act"><div class="num">2</div><span>Action à planifier cette semaine</span></div>
+        <div class="l-prev-act"><div class="num">3</div><span>Optimisation à mettre en place ce mois</span></div>
+      </div>
+      <div class="l-prev-tag">Voilà exactement ce que tu recevras à la fin du diagnostic.</div>
+    </div>
+  </div>
+
+  <div class="sep" style="margin-top:48px;margin-bottom:48px"></div>
+
+  <div class="l-stats">
+    <div class="l-st"><span class="l-st-n">25</span><span class="l-st-l">questions ciblées</span></div>
+    <div class="l-st"><span class="l-st-n">4 min</span><span class="l-st-l">chrono</span></div>
+    <div class="l-st"><span class="l-st-n">0 €</span><span class="l-st-l">100% gratuit</span></div>
+  </div>
+
+  <div class="l-cta2">
+    <button class="btn btn-t" onclick="go('quiz')">
+      C'est parti, je fais le diagnostic
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 10h10m-4-4l4 4-4 4"/></svg>
+    </button>
+    <div class="l-trust">
+      <svg width="13" height="13" fill="none" stroke-width="1.5"><rect x="3" y="7" width="8" height="6" rx="1"/><path d="M5 7V5a2.5 2.5 0 015 0v2"/></svg>
+      Aucun paiement · Résultats immédiats
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 2. QUIZ                                 -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="s-quiz">
+<div class="qw">
+  <div class="qp">
+    <div class="qp-track"><div class="qp-fill" id="pb"></div></div>
+    <div class="qp-info"><span>Question <strong id="pn">1</strong> sur <strong>25</strong></span><span id="pp">0%</span></div>
+  </div>
+  <div class="q-enc" id="qe"></div>
+  <div id="qz"></div>
+  <div class="qn">
+    <button class="btn-g" id="qpb" onclick="qP()">← Précédente</button>
+    <button class="btn btn-b btn-s" id="qnb" onclick="qN()">Suivante →</button>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 3. GATE                                 -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="s-gate">
+<div class="gw">
+  <div class="card gc">
+    <div class="gt" id="gtt"></div>
+    <div id="gtx"></div>
+    <div class="fi">
+      <label for="gn">Ton prénom</label>
+      <input type="text" class="fi-in" id="gn" placeholder="Marie" autocomplete="given-name">
+    </div>
+    <div class="fi">
+      <label for="ge">Ton email professionnel</label>
+      <input type="email" class="fi-in" id="ge" placeholder="marie@exemple.com" autocomplete="email">
+    </div>
+    <div class="fi">
+      <label for="gf">Nom de ta formation <span>(optionnel)</span></label>
+      <input type="text" class="fi-in" id="gf" placeholder="Ex : Devenir freelance en 90 jours">
+    </div>
+    <button class="g-btn" onclick="gSub()">Découvrir mon diagnostic complet</button>
+    <div class="g-trust">
+      <svg width="12" height="12" fill="none" stroke-width="1.5"><rect x="2" y="6" width="8" height="6" rx="1"/><path d="M4 6V4a3 3 0 016 0v2"/></svg>
+      Confidentiel · Zéro spam · Résultats immédiats
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 4. RESULTS                              -->
+<!-- ═══════════════════════════════════════ -->
+<section class="section" id="s-res">
+<div class="rw" id="rz"></div>
+</section>
+
+<footer class="ftr">
+  <div class="ftr-n">Léa <span class="st">✦</span> Giuliano.</div>
+  <div class="ftr-ti">Spécialiste Engagement Apprenant</div>
+  <div class="ftr-sep"></div>
+  <div class="ftr-tg">Des apprenants qui vont jusqu'au bout.</div>
+</footer>
+
+</div>
+<script>
+const QS=[
+{id:1,p:"S",t:"Tes modules les plus longs durent combien de temps ?",o:[{l:"Moins de 15 minutes",s:3},{l:"Entre 15 et 30 minutes",s:1},{l:"Plus de 30 minutes",s:0}]},
+{id:2,p:"T",t:"Un apprenant qui se connecte depuis son téléphone peut il suivre ta formation sans friction ?",o:[{l:"Oui, tout est optimisé mobile",s:3},{l:"La plupart du contenu fonctionne, mais pas tout",s:1},{l:"C'est pensé pour l'ordinateur principalement",s:0}]},
+{id:3,p:"E",t:"Si un apprenant ne se connecte pas pendant 7 jours, que se passe t il ?",o:[{l:"Il reçoit un message personnalisé pour le remobiliser",s:3},{l:"Un email automatique part, mais générique",s:1},{l:"Rien de particulier",s:0}]},
+{id:4,p:"P",t:"Si on demandait à tes apprenants pourquoi ils suivent TA formation plutôt qu'une autre, auraient ils une réponse claire ?",o:[{l:"Oui, ma promesse est spécifique et différenciante",s:3},{l:"Probablement, mais je ne l'ai jamais vérifié",s:1},{l:"Pas sûr(e) qu'ils sauraient répondre",s:0}]},
+{id:5,p:"R",t:"Quel est ton plus gros défi au quotidien en tant que formateur indépendant ?",o:[{l:"Trouver de nouveaux clients",s:0},{l:"Garder mes apprenants engagés jusqu'au bout",s:0},{l:"Gérer la technique (plateforme, outils, automations)",s:0},{l:"Trouver le temps de tout faire seul(e)",s:0}]},
+{id:6,p:"S",t:"Chaque module annonce t il clairement ce que l'apprenant saura faire à la fin ?",o:[{l:"Oui, avec un objectif formulé explicitement",s:3},{l:"Parfois, mais pas systématiquement",s:1},{l:"Non, le titre suffit en général",s:0}]},
+{id:7,p:"T",t:"Combien de clics faut il à un apprenant pour reprendre là où il s'est arrêté ?",o:[{l:"Un seul, il reprend directement",s:3},{l:"2 à 3, il doit retrouver son module",s:1},{l:"Il cherche dans le sommaire à chaque fois",s:0}]},
+{id:8,p:"E",t:"Quand un apprenant réussit un exercice ou franchit une étape clé, que se passe t il ?",o:[{l:"Il reçoit un feedback personnalisé ou une micro célébration",s:3},{l:"Un message automatique de validation s'affiche",s:1},{l:"Pas de retour, il passe au suivant",s:0}]},
+{id:9,p:"P",t:"Chaque exercice de ta formation est il directement lié à un résultat concret que l'apprenant veut atteindre ?",o:[{l:"Oui, chaque activité a un \"pourquoi\" explicite",s:3},{l:"La plupart oui, certains sont des bonus",s:1},{l:"J'ai surtout pensé à couvrir le sujet de façon complète",s:0}]},
+{id:10,p:"R",t:"Comment gères tu la création et la mise à jour de tes formations au quotidien ?",o:[{l:"Je fais tout seul(e), de A à Z",s:0},{l:"J'ai automatisé certaines choses",s:0},{l:"Je délègue certaines tâches",s:0}]},
+{id:11,p:"S",t:"Tes modules suivent ils un schéma récurrent que l'apprenant peut anticiper ?",o:[{l:"Oui, un format cohérent (concept → exemple → exercice)",s:3},{l:"Parfois, ça varie selon les modules",s:1},{l:"Chaque module est structuré différemment",s:0}]},
+{id:12,p:"T",t:"Tes apprenants doivent ils jongler entre plusieurs outils pour suivre la formation ?",o:[{l:"Non, tout est centralisé au même endroit",s:3},{l:"2 outils maximum, c'est assez fluide",s:1},{l:"3 outils ou plus (plateforme + Drive + groupe + email…)",s:0}]},
+{id:13,p:"E",t:"Tes apprenants ont ils un espace pour poser des questions et obtenir une réponse sous 48h ?",o:[{l:"Oui, je réponds personnellement ou via un système clair",s:3},{l:"Un groupe existe mais les réponses ne sont pas garanties",s:1},{l:"Pas de canal dédié",s:0}]},
+{id:14,p:"P",t:"Si tu retirais 20% du contenu de ta formation, tes apprenants atteindraient ils quand même le résultat promis ?",o:[{l:"Non, chaque élément est essentiel",s:3},{l:"Probablement oui pour certains modules",s:1},{l:"Honnêtement oui, il y a du contenu bonus qui alourdit",s:0}]},
+{id:15,p:"R",t:"Comment mesures tu aujourd'hui le succès de ta formation ?",o:[{l:"Au nombre de ventes / chiffre d'affaires",s:0},{l:"Au taux de complétion / engagement",s:0},{l:"Aux retours et témoignages",s:0},{l:"Pas de métriques précises pour l'instant",s:0}]},
+{id:16,p:"S",t:"Tes apprenants peuvent ils visualiser leur progression globale dans le parcours à tout moment ?",o:[{l:"Oui, avec une barre ou un indicateur clair",s:3},{l:"Ils voient les modules complétés, pas de vue d'ensemble",s:1},{l:"Pas de système de progression visible",s:0}]},
+{id:17,p:"T",t:"Les ressources complémentaires (PDF, templates, liens) sont elles intégrées dans le module ou faut il les chercher ?",o:[{l:"Intégrées directement dans le module, au bon moment",s:3},{l:"Espace ressources séparé, organisé par module",s:1},{l:"Dossier partagé, l'apprenant doit fouiller",s:0}]},
+{id:18,p:"E",t:"Tes apprenants peuvent ils échanger entre eux et se soutenir mutuellement ?",o:[{l:"Oui, communauté active avec interactions régulières",s:3},{l:"Un espace existe mais peu utilisé",s:1},{l:"Non, chacun avance seul",s:0}]},
+{id:19,p:"P",t:"As tu déjà demandé à tes apprenants quel module était le plus utile ET le moins utile ?",o:[{l:"Oui, et j'ai ajusté le contenu en conséquence",s:3},{l:"J'ai posé la question mais pas encore agi",s:1},{l:"Jamais demandé ce feedback spécifique",s:0}]},
+{id:20,p:"R",t:"Si tu pouvais déléguer UN aspect de ta formation demain, ce serait quoi ?",o:[{l:"Le support et les relances apprenants",s:0},{l:"L'analyse et l'amélioration du parcours",s:0},{l:"La technique (plateforme, automations)",s:0},{l:"La création de contenu et mises à jour",s:0}]},
+{id:21,p:"S",t:"Y a t il un récapitulatif entre les grandes sections de ta formation, un bilan + teaser de la suite ?",o:[{l:"Oui, systématiquement",s:3},{l:"Parfois, pas de manière régulière",s:1},{l:"Non, les modules s'enchaînent directement",s:0}]},
+{id:22,p:"T",t:"Si un apprenant rencontre un problème technique, sait il exactement quoi faire et qui contacter ?",o:[{l:"Oui, guide clair + contact dédié",s:3},{l:"Il peut m'écrire par email, pas de process formel",s:1},{l:"Il doit se débrouiller",s:0}]},
+{id:23,p:"E",t:"As tu un système de relance pour les apprenants qui prennent du retard ?",o:[{l:"Relances personnalisées basées sur la progression",s:3},{l:"Emails automatiques envoyés au même rythme à tout le monde",s:1},{l:"Pas de système de relance",s:0}]},
+{id:24,p:"P",t:"La promesse de ta page de vente et l'expérience réelle à l'intérieur de la formation sont elles parfaitement alignées ?",o:[{l:"Oui, mes apprenants retrouvent exactement ce qu'on leur a promis",s:3},{l:"Globalement oui, certains attendaient plus",s:1},{l:"Pas sûr(e), pas de retour clair là dessus",s:0}]},
+{id:25,p:"R",t:"Quel budget mensuel consacres tu à l'amélioration de tes formations existantes (hors création) ?",o:[{l:"Aucun, je fais au fil de l'eau",s:0},{l:"Moins de 200€/mois",s:0},{l:"Entre 200€ et 500€/mois",s:0},{l:"Plus de 500€/mois",s:0}]},
+];
+
+const MILE={
+5:{t:"5 questions déjà !",s:"Les réponses les plus révélatrices arrivent."},
+10:{t:"Presque à mi chemin !",s:"Tes réponses dessinent déjà un profil intéressant."},
+15:{t:"15 questions, bien joué !",s:"Encore 10 et tu auras ton diagnostic complet."},
+20:{t:"Dernière ligne droite !",s:"Plus que 5 questions. Ton levier se précise."},
+};
+
+const PIL={
+S:{name:"La structure de ton parcours",color:"#B94D3A",soft:"#F8E4E0",
+desc:"La façon dont ton parcours est organisé, le séquençage, la durée des modules, le fil conducteur, impacte directement la capacité de tes apprenants à rester engagés. Quand la structure flanche, même un contenu excellent ne suffit pas.",
+qw:{title:"Quick win : découpe ton module le plus long en 2",text:"Identifie ton module le plus long. Coupe le en deux à l'endroit naturel. Ajoute une phrase de transition. Temps estimé : 20 minutes.",impact:"Impact estimé : +15 à 25% d'engagement sur ce module"},
+acts:[
+{t:"Passe tous tes modules sous la barre des 15 minutes",d:"Un apprenant perd sa concentration après 12 minutes en moyenne. Chaque module = UNE idée, UN concept, UN résultat. Au delà de 15 min, c'est probablement 2 modules."},
+{t:"Installe un format récurrent prévisible",d:"Concept → Exemple concret → Mini exercice → Transition. Quand l'apprenant connaît le rythme, son cerveau se concentre sur le fond, pas la forme."},
+{t:"Ajoute un récap + teaser entre chaque section",d:"\"Voilà ce que tu viens de maîtriser. Voilà pourquoi le prochain module va tout changer.\" 30 secondes qui transforment le taux de complétion."},
+],
+hook:"Un parcours bien structuré peut augmenter ton taux de complétion de 25 à 40%. C'est le levier le plus rapide à activer.",
+audit:["Analyse de la charge cognitive module par module","Identification des points de décrochage dans la progression","Restructuration du fil conducteur pour un engagement continu"]},
+
+T:{name:"L'environnement technique de ta formation",color:"#C9944A",soft:"#FBF0DA",
+desc:"La fluidité technique, navigation, accessibilité mobile, centralisation des outils, crée des frictions invisibles qui découragent silencieusement tes apprenants. Ils ne te le diront jamais : ils arrêteront juste de se connecter.",
+qw:{title:"Quick win : teste ta formation sur ton téléphone",text:"Ouvre ta formation sur ton mobile, suis un module complet. Note chaque friction. 60% de tes apprenants font la même chose dans le métro.",impact:"Impact estimé : identification de 3 à 5 frictions invisibles"},
+acts:[
+{t:"Centralise tout au même endroit",d:"Chaque outil supplémentaire est une porte de sortie. PDF, vidéos, exercices : tout depuis la même interface. Si impossible, crée un hub unique avec les liens."},
+{t:"Optimise la reprise en 1 clic",d:"Ton apprenant revient 3 jours après. S'il doit chercher où il en était, tu l'as perdu. Vérifie le \"reprendre là où j'en suis\", c'est non négociable."},
+{t:"Crée un guide \"SOS technique\" accessible partout",d:"Un PDF simple, 1 page : \"Si tu as un problème → voilà quoi faire, voilà qui contacter.\" Ça élimine 80% des frictions techniques silencieuses."},
+],
+hook:"Les frictions techniques sont la première excuse que se donnent les apprenants pour décrocher. Les supprimer ne coûte rien mais change tout.",
+audit:["Test complet du parcours mobile et desktop","Cartographie des frictions de navigation","Audit de l'écosystème d'outils et recommandations de simplification"]},
+
+E:{name:"L'accompagnement humain dans ton parcours",color:"#2D5F6B",soft:"#E0EEF1",
+desc:"Apprendre seul derrière un écran est difficile. Les relances, le feedback, le support et la communauté transforment un contenu en ligne en expérience de transformation. Sans ça, même la meilleure formation finit abandonnée.",
+qw:{title:"Quick win : envoie un message aux inactifs de +7 jours",text:"Identifie les apprenants qui ne se sont pas connectés depuis 7 jours. Envoie leur un message personnel (pas un template). Temps : 10 min par apprenant.",impact:"Impact estimé : 30 à 40% de taux de retour"},
+acts:[
+{t:"Mets en place une relance personnalisée à J+7",d:"Un apprenant absent 7 jours a 80% de chances de ne jamais revenir sans relance. Un message simple et humain peut tout changer."},
+{t:"Crée des micro célébrations à chaque étape clé",d:"\"Bravo, tu viens de finir le module 3. Tu es à mi chemin.\" Ça active le circuit de récompense. C'est ce qui crée l'envie de continuer."},
+{t:"Active un espace d'échange entre apprenants",d:"Pas besoin d'un forum massif. Un petit groupe actif où les apprenants partagent leurs avancées crée de la responsabilité sociale. On abandonne moins quand on est vu."},
+],
+hook:"L'accompagnement est le facteur n°1 de différenciation entre une formation abandonnée et une formation terminée.",
+audit:["Analyse du parcours de relance et des points de contact","Évaluation de la boucle de feedback apprenant","Recommandations pour un système d'accompagnement scalable"]},
+
+P:{name:"L'alignement contenu et résultat",color:"#5C8A4D",soft:"#E8F0E4",
+desc:"Quand un apprenant ne voit pas pourquoi il fait un exercice, quand le contenu s'éloigne de la promesse, ou quand la formation essaie de \"tout couvrir\", l'engagement s'effondre. Le problème n'est pas le manque de contenu. C'est son excès.",
+qw:{title:"Quick win : envoie LE feedback en 1 question",text:"Envoie à tes apprenants : \"Quel module t'a été le plus utile ? Le moins utile ?\" 2 réponses = une feuille de route claire. Temps d'envoi : 5 minutes.",impact:"Impact estimé : feuille de route d'optimisation en 24h"},
+acts:[
+{t:"Fais le tri : retire tout ce qui n'est pas essentiel au résultat",d:"Pour chaque module : \"Si je l'enlève, l'apprenant atteint il le résultat promis ?\" Si oui → c'est un bonus, pas un module. Déplace le."},
+{t:"Relie chaque activité à la promesse explicitement",d:"\"Cet exercice va te permettre de [résultat concret].\" Quand l'apprenant comprend le pourquoi, il s'investit. Quand il ne le comprend pas, il scrolle."},
+{t:"Aligne ta page de vente avec l'expérience réelle",d:"Relis ta page de vente. Compare chaque promesse avec l'expérience réelle dans la formation. Les écarts que tu trouves sont tes points de friction n°1."},
+],
+hook:"Moins de contenu, plus d'impact. C'est souvent en retirant des modules qu'on augmente la valeur perçue et le taux de complétion.",
+audit:["Analyse de la cohérence promesse / contenu / résultat","Identification des modules à fort et faible ROI pédagogique","Recommandations de priorisation et simplification du parcours"]}
+};
+
+let cq=0,ans={},usr={n:'',e:'',f:''};
+
+function go(s){
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  document.getElementById('s-'+s).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(s==='quiz')renderQ();
+}
+
+// QUIZ
+function renderQ(){
+  const q=QS[cq],pct=Math.round((cq/QS.length)*100);
+  document.getElementById('pb').style.width=pct+'%';
+  document.getElementById('pn').textContent=cq+1;
+  document.getElementById('pp').textContent=pct+'%';
+  document.getElementById('qpb').style.visibility=cq===0?'hidden':'visible';
+  document.getElementById('qnb').textContent=cq===QS.length-1?'Voir mes résultats →':'Suivante →';
+
+  const enc=document.getElementById('qe');
+  const a=Object.keys(ans).length;
+  if(a>=20)enc.textContent="Dernière ligne droite !";
+  else if(a>=15)enc.textContent="Tu y es presque, encore quelques questions.";
+  else if(a>=10)enc.textContent="Mi parcours passé. Tes réponses dessinent un profil clair.";
+  else if(a>=5)enc.textContent="Bonne dynamique, continue comme ça.";
+  else enc.textContent="";
+
+  const sel=ans[q.id];
+
+  if(MILE[cq]&&sel===undefined&&!document.querySelector('.ms')){
+    const m=MILE[cq];
+    document.getElementById('qz').innerHTML=`
+      <div class="ms">
+        <div class="ms-sparkle sp1"></div><div class="ms-sparkle sp2"></div>
+        <div class="ms-sparkle sp3"></div><div class="ms-sparkle sp4"></div>
+        <div class="ms-ico"><svg width="22" height="22" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M11 4v7l4 2"/><circle cx="11" cy="11" r="9"/></svg></div>
+        <div class="ms-t">${m.t}</div>
+        <div class="ms-s">${m.s}</div>
+      </div>`;
+    setTimeout(()=>showQ(q,sel),900);
+    return;
+  }
+  showQ(q,sel);
+}
+
+function showQ(q,sel){
+  let h=`<div class="qc card"><div class="qc-h">Question ${cq+1} sur ${QS.length}</div><div class="qc-b"><div class="qc-t">${q.t}</div><div class="qo">`;
+  q.o.forEach((o,i)=>{h+=`<div class="qo-i ${sel===i?'sel':''}" onclick="pick(${q.id},${i})"><div class="qo-d"></div><span>${o.l}</span></div>`;});
+  h+=`</div></div></div>`;
+  document.getElementById('qz').innerHTML=h;
+}
+
+function pick(id,i){ans[id]=i;renderQ();setTimeout(()=>{if(cq<QS.length-1)qN();},380);}
+function qN(){if(cq===QS.length-1){showGate();return;}cq++;renderQ();}
+function qP(){if(cq>0){cq--;renderQ();}}
+
+// GATE
+function showGate(){
+  const{overall,weakest}=calc();
+  const col=overall>=65?'#5C8A4D':overall>=40?'#C9944A':'#B94D3A';
+  const bg=overall>=65?'#E8F0E4':overall>=40?'#FBF0DA':'#F8E4E0';
+  const word=overall>=65?'Solide':overall>=40?'Fragile':'Critique';
+
+  document.getElementById('gtt').innerHTML=`
+    <div class="gt-badge" style="background:${bg};color:${col}">
+      <svg width="14" height="14" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round"><path d="M4 7l3 3 5-6"/></svg>
+      Diagnostic terminé
+    </div>
+    <h2>Tes résultats sont prêts, il ne manque plus que toi.</h2>
+    <p>Entre tes coordonnées pour débloquer ton score complet, ton levier prioritaire et ton plan d'action personnalisé.</p>`;
+
+  document.getElementById('gtx').innerHTML=`
+    <div class="gt-tease">
+      <div class="gt-tg" style="border:3px solid ${col}"><span style="color:${col}">${overall}</span></div>
+      <div class="gt-tt">
+        <strong>Ton score : ${overall} sur 100</strong><br>
+        Ton levier prioritaire : <span class="gt-blur">████████████</span>
+      </div>
+    </div>`;
+  go('gate');
+}
+
+function gSub(){
+  const n=document.getElementById('gn').value.trim();
+  const e=document.getElementById('ge').value.trim();
+  const f=document.getElementById('gf').value.trim();
+  const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let ok=true;
+  if(!n){shk('gn');ok=false;}
+  if(!e||!re.test(e)){shk('ge');ok=false;}
+  if(!ok)return;
+  usr={n,e,f};
+
+  const research={};
+  QS.filter(q=>q.p==='R').forEach(q=>{if(ans[q.id]!==undefined)research[q.t]=q.o[ans[q.id]].l;});
+
+  // BREVO
+  // fetch('https://api.brevo.com/v3/contacts',{method:'POST',headers:{'Content-Type':'application/json','api-key':'VOTRE_CLE'},body:JSON.stringify({email:e,attributes:{PRENOM:n,FORMATION:f,SOURCE:'audit-flash',...research},listIds:[VOTRE_LISTE],updateEnabled:true})});
+
+  showRes();
+}
+
+function shk(id){const el=document.getElementById(id);el.classList.add('err');el.style.animation='none';el.offsetHeight;el.style.animation='shake 0.4s ease';el.focus();setTimeout(()=>el.classList.remove('err'),2000);}
+
+// SCORING
+function calc(){
+  const sc={S:0,T:0,E:0,P:0},mx={S:0,T:0,E:0,P:0};
+  QS.forEach(q=>{if(q.p==='R')return;mx[q.p]+=3;if(ans[q.id]!==undefined)sc[q.p]+=q.o[ans[q.id]].s;});
+  const pc={};['S','T','E','P'].forEach(p=>{pc[p]=mx[p]?Math.round(sc[p]/mx[p]*100):0;});
+  const overall=Math.round((pc.S+pc.T+pc.E+pc.P)/4);
+  let mn=101,wk='S';['S','T','E','P'].forEach(p=>{if(pc[p]<mn){mn=pc[p];wk=p;}});
+  return{pcts:pc,overall,weakest:wk};
+}
+
+// RESULTS
+function showRes(){
+  const{pcts,overall,weakest}=calc();
+  const p=PIL[weakest];
+  const fn=usr.f||'ta formation';
+  const gc=overall>=65?'#5C8A4D':overall>=40?'#C9944A':'#B94D3A';
+  const gw=overall>=65?'Solide':overall>=40?'Fragile':'Critique';
+
+  const ctx=overall>=65
+    ?`${usr.n}, ta formation a des bases solides. Mais même un bon score cache un axe sous exploité. Une fois optimisé, il peut transformer l'expérience de tes apprenants et ton taux de complétion.`
+    :overall>=40
+    ?`${usr.n}, ta formation a du potentiel mais un axe freine tes apprenants sans que tu le voies. La bonne nouvelle : le levier est identifié, et les quick wins sont à portée de main.`
+    :`${usr.n}, ton diagnostic révèle des points de friction importants qui expliquent probablement le décrochage. Mais c'est une opportunité : les changements les plus impactants sont souvent les plus simples.`;
+
+  const r=68,c=2*Math.PI*r,off=c-(overall/100)*c;
+
+  let h=`
+  <div class="rh card af">
+    <div class="rh-sub">Diagnostic de ${fn}</div>
+    <h2>Ton score d'expérience apprenant</h2>
+    <svg width="160" height="160" style="transform:rotate(-90deg)">
+      <circle cx="80" cy="80" r="${r}" fill="none" stroke="var(--border)" stroke-width="8"/>
+      <circle cx="80" cy="80" r="${r}" fill="none" stroke="${gc}" stroke-width="8"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round"
+        style="transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)"/>
+      <text x="80" y="80" text-anchor="middle" dominant-baseline="central"
+        style="transform:rotate(90deg);transform-origin:center;font-size:42px;font-weight:800;fill:${gc};font-family:'Lora',serif">${overall}</text>
+    </svg>
+    <div class="rh-gw" style="color:${gc}">${gw}</div>
+    <div class="rh-ctx">${ctx}</div>
+  </div>
+
+  <div class="rp af1" style="background:${p.soft};border:1px solid ${p.color}18">
+    <div class="rp-eye" style="color:${p.color}">
+      <svg width="18" height="18" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 6v6m-3-3h6"/></svg>
+      Ton levier prioritaire
+    </div>
+    <h3>${p.name}</h3>
+    <div class="rp-bar">
+      <div class="rp-bar-l" style="color:${p.color}">Score</div>
+      <div class="rp-bar-t"><div class="rp-bar-f" style="width:${pcts[weakest]}%;background:${p.color}"></div></div>
+      <div class="rp-bar-n" style="color:${p.color}">${pcts[weakest]}%</div>
+    </div>
+    <p class="rp-desc">${p.desc}</p>
+
+    <div class="rp-qw" style="background:${p.color}0D;border:1px solid ${p.color}22">
+      <div class="rp-qw-ico"><svg width="18" height="18" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M4 9l4 4 6-8"/></svg></div>
+      <div>
+        <h4>${p.qw.title}</h4>
+        <p>${p.qw.text}</p>
+        <span class="impact">${p.qw.impact}</span>
+      </div>
+    </div>
+
+    <div class="rp-acts">
+      ${p.acts.map((a,i)=>`<div class="rp-act"><div class="rp-act-n">${i+1}</div><div><h4>${a.t}</h4><p>${a.d}</p></div></div>`).join('')}
+    </div>
+    <p class="rp-hook">${p.hook}</p>
+  </div>
+
+  <div class="r-ac af2">
+    <div class="r-ac-t">
+      <svg width="20" height="20" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 1.5"/></svg>
+      Ce qu'un audit approfondi révèlerait en plus
+    </div>
+    <div class="r-ac-list">
+      ${p.audit.map(a=>`<div class="r-ac-i"><svg width="16" height="16" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M5 8h6m-3-3v6"/></svg>${a}</div>`).join('')}
+    </div>
+  </div>
+
+  <div class="r-cta card-dk af3">
+    <h3>Envie de savoir exactement quoi changer ?</h3>
+    <div class="r-cta-story">"J'ai failli décrocher de 3 formations pendant ma reconversion. C'est pour ça que je sais exactement où ça casse, et comment le réparer."</div>
+    <p>Ce diagnostic identifie la direction. Mon audit gratuit va plus loin : j'analyse un de tes modules en profondeur, je te livre un document avec mes observations concrètes, et on en discute ensemble pendant 30 minutes.</p>
+    <a href="https://calendly.com/VOTRE-LIEN" target="_blank" class="btn btn-t" style="text-decoration:none">
+      Réserver mon audit gratuit
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 10h10m-4-4l4 4-4 4"/></svg>
+    </a>
+    <div class="r-cta-fs">
+      <div class="r-cta-f"><svg width="14" height="14" fill="none" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M7 4.5v2.5l1.5 1"/></svg>30 min de debrief</div>
+      <div class="r-cta-f"><svg width="14" height="14" fill="none" stroke-width="1.5"><path d="M3 7h8M7 3v8"/></svg>Diagnostic écrit</div>
+      <div class="r-cta-f"><svg width="14" height="14" fill="none" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M5 7h4"/></svg>Zéro engagement</div>
+    </div>
+  </div>`;
+
+  document.getElementById('rz').innerHTML=h;
+  go('res');
+}
+</script>
+</body>
+</html>
